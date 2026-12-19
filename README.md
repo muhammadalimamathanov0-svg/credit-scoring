@@ -12,6 +12,13 @@ Fayl `cs-training.csv` bu yerga yuklanmagan, Kaggle'dan yuklab, `skoring.py` bil
 | Logistic Regression | 0.8606 | 0.7211 |
 | Gradient Boosting | 0.8671 | 0.7343 |
 
+## Model tushuntirishi (SHAP)
+![SHAP summary](shap_summary.png)
+
+- Eng muhim omil: kredit limitidan foydalanish darajasi.
+- Yosh va daromad oshgani sari xavf kamayadi.
+- Kechikish soni kam uchraydi, lekin uchraganda ta'siri juda katta.
+
 ## Ma'lumotni tozalash
 Dastlabki Logistic Regression Gini 0.60 edi. Quyidagilar uni 0.72 ga oshirdi:
 - `RevolvingUtilization` va `DebtRatio` dagi outlierlar kesildi (clip).
