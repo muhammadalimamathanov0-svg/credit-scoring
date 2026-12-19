@@ -1,4 +1,3 @@
-
 # Credit Scoring: Give Me Some Credit
 
 Mijoz 2 yil ichida qarzni jiddiy kechiktiradimi, shuni bashorat qiluvchi model.
@@ -10,12 +9,18 @@ Fayl `cs-training.csv` bu yerga yuklanmagan, Kaggle'dan yuklab, `skoring.py` bil
 ## Modellar va natijalar
 | Model | ROC-AUC | Gini |
 |---|---|---|
-| Logistic Regression | 0.8021 | 0.6043 |
-| Gradient Boosting | 0.8674 | 0.7349 |
+| Logistic Regression | 0.8606 | 0.7211 |
+| Gradient Boosting | 0.8671 | 0.7343 |
+
+## Ma'lumotni tozalash
+Dastlabki Logistic Regression Gini 0.60 edi. Quyidagilar uni 0.72 ga oshirdi:
+- `RevolvingUtilization` va `DebtRatio` dagi outlierlar kesildi (clip).
+- Kechikish ustunlaridagi maxsus kodlar (96, 98) nolga almashtirilib, alohida `SpecialCode` belgisi qo'shildi.
+- Natijada barcha kechikish omillari mantiqiy (musbat) ta'sir ko'rsatdi.
 
 ## Xulosa
-Gradient Boosting aniqroq, chunki outlierlarga chidamli va omillar orasidagi murakkab bog'liqliklarni topadi.
-Logistic Regression esa tushuntirish uchun qulay.
+Tozalashdan keyin Logistic Regression va Gradient Boosting natijalari deyarli teng.
+Bank sharoitida tushuntirish oson bo'lgani uchun Logistic Regression afzal.
 
 ## Ishga tushirish
 pip install pandas scikit-learn
