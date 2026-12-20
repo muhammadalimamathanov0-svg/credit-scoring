@@ -30,5 +30,19 @@ Tozalashdan keyin Logistic Regression va Gradient Boosting natijalari deyarli te
 Bank sharoitida tushuntirish oson bo'lgani uchun Logistic Regression afzal.
 
 ## Ishga tushirish
-pip install pandas scikit-learn
+```bash
+pip install -r requirements.txt
 python skoring.py
+```
+
+## Takrorlash (reproducibility)
+- Train/test bo'linishi: 80/20, `stratify=y`, `random_state=42`
+- Logistic Regression: `StandardScaler`, `max_iter=1000`, `class_weight="balanced"`
+- Gradient Boosting: `HistGradientBoostingClassifier` (standart giperparametrlar), `random_state=42`
+- Python 3.14, pandas, scikit-learn
+
+## English summary
+Predicts the probability of serious delinquency within 2 years (Kaggle "Give Me Some Credit", 150,000 customers).
+Compares Logistic Regression and Gradient Boosting. After cleaning outliers and special codes (96/98),
+Logistic Regression Gini rose from 0.60 to 0.72 (Gradient Boosting: 0.73). Model explained with SHAP.
+To run: download `cs-training.csv` from Kaggle, put it next to `skoring.py`, then `pip install -r requirements.txt` and `python skoring.py`.
